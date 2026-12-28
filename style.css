@@ -1,0 +1,224 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #03020a;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  position: relative;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+#heartCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(100, 20, 140, 0.12),
+      transparent 65%
+    ),
+    #03020a;
+}
+
+#startScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(100, 20, 140, 0.17),
+      transparent 65%
+    ),
+    rgba(3, 2, 10, 0.96);
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s ease;
+}
+
+#startScreen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-content {
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.intro-heart {
+  color: #ff36c7;
+  font-size: 75px;
+  line-height: 1.2;
+  text-shadow:
+    0 0 10px #ff36c7,
+    0 0 25px #a855f7,
+    0 0 45px #ff36c7;
+  animation: heartbeat 1.7s infinite ease-in-out;
+}
+
+.intro-content h1 {
+  color: white;
+  font-size: clamp(30px, 8vw, 42px);
+  letter-spacing: 3px;
+  margin-top: 8px;
+  text-shadow:
+    0 0 10px #ff36c7,
+    0 0 25px #a855f7;
+}
+
+.intro-content p {
+  color: #d8c4ed;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+#playButton {
+  margin-top: 35px;
+  padding: 15px 48px;
+  border: 1px solid #ff36c7;
+  border-radius: 50px;
+  background: rgba(168, 85, 247, 0.12);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  cursor: pointer;
+  box-shadow:
+    0 0 10px rgba(255, 54, 199, 0.8),
+    0 0 25px rgba(168, 85, 247, 0.5),
+    inset 0 0 12px rgba(255, 54, 199, 0.15);
+  transition: 0.3s;
+  touch-action: manipulation;
+}
+
+#playButton:active {
+  transform: scale(0.94);
+  background: rgba(255, 54, 199, 0.25);
+}
+
+#playButton span {
+  color: #ff8cde;
+  margin-right: 7px;
+}
+
+.created {
+  margin-top: 55px;
+  color: #9575b5;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+#centerMessage {
+  position: fixed;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition:
+    opacity 1s ease,
+    visibility 1s ease;
+  white-space: nowrap;
+}
+
+#centerMessage.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.center-name {
+  color: #fff;
+  font-size: clamp(29px, 9vw, 48px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 6px #fff,
+    0 0 14px #ff36c7,
+    0 0 28px #ff36c7,
+    0 0 48px #a855f7;
+}
+
+#typedWord {
+  min-height: 20px;
+  margin-top: 7px;
+  color: #d8a5ff;
+  font-size: clamp(13px, 4vw, 19px);
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-shadow:
+    0 0 8px #a855f7,
+    0 0 18px #38bdf8;
+}
+
+.signature {
+  position: fixed;
+  z-index: 3;
+  bottom: max(15px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(205, 155, 235, 0.48);
+  font-size: 9px;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@media (max-width: 600px) {
+  .intro-heart { font-size: 65px; }
+  .intro-content p { font-size: 12px; }
+  #playButton { padding: 14px 42px; }
+  .signature { font-size: 8px; }
+}
+
+@media (max-height: 520px) {
+  .intro-heart { font-size: 45px; }
+  .intro-content h1 { font-size: 25px; }
+  .intro-content p { margin-top: 5px; }
+  #playButton { margin-top: 15px; }
+  .created { margin-top: 18px; }
+}
